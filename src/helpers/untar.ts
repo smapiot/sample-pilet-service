@@ -1,30 +1,14 @@
-import { Parser as TarParser } from 'tar';
-import { createGunzip } from 'zlib';
-import { EventEmitter } from 'events';
+import { entries } from 'tar';
 import { PackageFiles } from '../types';
-interface ReadEntry extends EventEmitter {
-  path: string;
-  mode: number;
-  ignore: boolean;
-}
 
-export function untar(stream: NodeJS.ReadableStream): Promise<PackageFiles> {
-  return new Promise((resolve, reject) => {
-    const files: PackageFiles = {};
-    stream
-      .on('error', reject)
-      .pipe(createGunzip())
-      .on('error', reject)
-      .pipe(new TarParser())
-      .on('error', reject)
-      .on('entry', (e: ReadEntry) => {
-        const content: Array<Buffer> = [];
-        const p = e.path;
-
-        e.on('error', reject);
-        e.on('data', (c: Buffer) => content.push(c));
-        e.on('end', () => (files[p] = Buffer.concat(content)));
-      })
-      .on('end', () => resolve(files));
-  });
+export async function untar(stream: NodeJS.ReadableStream): Promise<PackageFiles> {
+  const files: PackageFiles = {};
+  // tar 8 detects and decompresses gzip itself and accepts any async iterable of bytes,
+  // so the raw .tgz stream is passed straight through (no createGunzip, no buffering).
+  for await (const entry of entries(stream as AsyncIterable<Uint8Array>)) {
+    // The body must be read before advancing to the next entry.
+    const bytes = await entry.bytes();
+    files[entry.path] = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  }
+  return files;
 }
