@@ -1,5 +1,8 @@
 .editorconfig
 .eslintrc.js
+eslint.config.mjs
+.github/
+azure-pipelines.yml
 .gitignore
 Dockerfile
 tsconfig.json

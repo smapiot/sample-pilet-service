@@ -1,7 +1,7 @@
-import * as express from 'express';
-import * as responseTime from 'response-time';
-import * as cors from 'cors';
-import * as busboy from 'connect-busboy';
+import express from 'express';
+import responseTime from 'response-time';
+import cors from 'cors';
+import busboy from 'connect-busboy';
 import { defaultKeys } from './auth';
 import { withGql } from './resolvers';
 import { piletData } from './db';
@@ -96,7 +96,7 @@ export async function runApp({
   await snapshot.read(piletData);
 
   return app.listen(port, () => {
-    console.info(`Pilet feed fervice started on port ${port}.`);
+    console.info(`Pilet feed service started on port ${port}.`);
     console.info(``);
     console.info(`  URL for uploading pilets:`);
     console.info(``);

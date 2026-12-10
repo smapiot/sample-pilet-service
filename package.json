@@ -1,13 +1,13 @@
 {
   "name": "sample-pilet-service",
-  "version": "1.10.0",
+  "version": "2.0.0",
   "description": "Piral: Sample pilet feed service.",
   "main": "dist",
   "typings": "dist",
   "homepage": "https://piral.io",
   "scripts": {
-    "test:unit": "vitest src",
-    "test:watch": "npm run test:unit -- --watch",
+    "test:unit": "vitest run src",
+    "test:watch": "vitest src",
     "test": "npm run lint && npm run test:unit",
     "start": "node dist/cli.js",
     "watch": "node index.js",
@@ -17,7 +17,7 @@
     "serve": "node dist/cli.js"
   },
   "engines": {
-    "node": ">=20",
+    "node": ">=22",
     "npm": ">=10"
   },
   "bin": {
@@ -41,6 +41,7 @@
   "license": "MIT",
   "dependencies": {
     "@apollo/server": "^5",
+    "@as-integrations/express4": "^1",
     "connect-busboy": "^1",
     "cors": "^2",
     "express": "^4",
@@ -52,12 +53,13 @@
     "tar": "^8"
   },
   "devDependencies": {
+    "@graphql-tools/utils": "^12",
     "@types/connect-busboy": "^0.0.3",
     "@types/cors": "^2",
     "@types/express": "^4",
     "@types/graphql-type-json": "^0.3",
     "@types/mime-types": "^2",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/response-time": "^2",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",

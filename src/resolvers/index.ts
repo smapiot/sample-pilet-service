@@ -1,8 +1,8 @@
 import { GraphQLJSON } from 'graphql-type-json';
 import { Application } from 'express';
 import { ApolloServer } from '@apollo/server';
-import { expressMiddleware } from '@apollo/server/express4';
-import { IResolvers } from '@graphql-tools/utils';
+import { expressMiddleware } from '@as-integrations/express4';
+import type { IResolvers } from '@graphql-tools/utils';
 import { gql } from 'graphql-tag';
 import { latestPilets } from '../pilets';
 
